@@ -6,16 +6,16 @@
   <script src="cookie-consent.js"></script>
   <script>(function(){var d=document.documentElement;try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))d.classList.add('home3d');}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Profit District — Comunitate Elite de Trading. Program de Mentorat Gratuit 30 de Zile. Educație și sisteme de copytrading. Locuri limitate disponibile lunar.">
+  <meta name="description" content="Profit District — Comunitate Elite de Trading. Academie cu lecții pas cu pas, comunitate și sisteme de copytrading.">
   <meta property="og:title" content="Profit District — Comunitate Elite de Trading & Mentorat">
-  <meta property="og:description" content="Alătură-te comunității noastre elite de trading. Mentorat Gratuit 30 de Zile și sisteme de copytrading dovedite. Locuri limitate disponibile.">
+  <meta property="og:description" content="Alătură-te comunității noastre elite de trading. Academie de trading, comunitate și sisteme de copytrading dovedite.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://profitdistrictromania.com/logo/2.png">
   <meta property="og:url" content="https://profitdistrictromania.com/">
   <meta property="og:site_name" content="Profit District">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Profit District — Comunitate Elite de Trading & Mentorat">
-  <meta name="twitter:description" content="Alătură-te comunității noastre elite de trading. Mentorat Gratuit 30 de Zile și sisteme de copytrading dovedite.">
+  <meta name="twitter:description" content="Alătură-te comunității noastre elite de trading. Academie de trading, comunitate și sisteme de copytrading dovedite.">
   <meta name="twitter:image" content="https://profitdistrictromania.com/logo/2.png">
   <link rel="icon" type="image/png" sizes="192x192" href="logo/favicon-192.png">
   <link rel="icon" type="image/png" sizes="48x48" href="logo/favicon-48.png">
@@ -636,7 +636,7 @@
     .hero-text .hero-sub             { animation: fade-up 0.5s cubic-bezier(0.16,1,0.3,1) 0.32s both; }
     .hero-text .urgency-badge        { animation: fade-up 0.5s cubic-bezier(0.16,1,0.3,1) 0.45s both; }
     .hero-text .hero-community-btns  { animation: fade-up 0.5s cubic-bezier(0.16,1,0.3,1) 0.56s both; }
-    #apply-form                      { animation: fade-up 0.65s cubic-bezier(0.16,1,0.3,1) 0.28s both; }
+    #academie                        { animation: fade-up 0.65s cubic-bezier(0.16,1,0.3,1) 0.28s both; }
 
     .hero-community-btns {
       display: flex;
@@ -676,8 +676,8 @@
       margin-bottom: 1.75rem;
     }
 
-    /* Apply form card */
-    #apply-form {
+    /* Card Academie */
+    #academie {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
@@ -697,13 +697,6 @@
       margin-top: 0.2rem;
       margin-bottom: 0.2rem;
     }
-    .form-subtitle {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 300;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
     .form-trust {
       font-family: 'DM Mono', monospace;
       font-size: 0.67rem;
@@ -711,6 +704,37 @@
       text-align: center;
       letter-spacing: 0.04em;
     }
+
+    .quiz-q { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.4; letter-spacing: -0.015em; color: var(--text-primary); }
+    .quiz-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1rem; }
+    .quiz-options button { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.95rem; line-height: 1.3; padding: 0.85rem 0.35rem; color: var(--gold); background: rgba(201,168,76,0.05); border: 1px solid rgba(201,168,76,0.35); border-radius: 8px; cursor: pointer; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .quiz-options button:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .quiz-options button:active { transform: translateY(0); }
+    .quiz-options button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .quiz-options button[aria-pressed="true"] { color: var(--bg-base); background: var(--gold); border-color: var(--gold); }
+    .quiz-answer { margin-top: 0.75rem; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 0.875rem; line-height: 1.6; color: var(--text-secondary); min-height: 3.2em; }
+    .level-path { list-style: none; border-top: 1px solid var(--border-subtle); padding-top: 1rem; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary); }
+    .level-path li { position: relative; display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem; padding: 0.25rem 0 0.25rem 1.6rem; }
+    .level-path li:first-child { padding-bottom: 1.5rem; }
+    .level-path li:first-child::before { content: ""; position: absolute; left: 0; top: calc(0.25rem + 0.75em - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.2); }
+    .level-path li:first-child::after { content: ""; position: absolute; left: 4px; top: calc(0.25rem + 0.75em + 9px); bottom: 0; width: 2px; background: linear-gradient(var(--gold-dim), var(--gold)); }
+    .level-path li.locked::before { content: ""; position: absolute; left: -1px; top: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--gold); }
+    .level-path strong { font-weight: 600; color: var(--gold); white-space: nowrap; }
+    .level-path svg { display: inline; vertical-align: -1px; }
+    .level-path .locked strong { color: var(--text-primary); }
+    .academie-btn { justify-content: center; text-align: center; font-size: 0.95rem; padding: 1rem 1.75rem; }
+    .academie-login { font-family: 'Outfit', sans-serif; font-size: 0.85rem; color: var(--text-secondary); text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+    .academie-login:hover, .academie-login:focus-visible { color: var(--gold); }
+    .tp-badge { display: inline-flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 1.25rem; padding: 0.7rem 1.1rem; border: 1px solid var(--border-subtle); border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 0.95rem; color: var(--text-secondary); text-decoration: none; }
+    .tp-badge strong { color: var(--text-primary); font-weight: 600; }
+    .tp-badge:hover, .tp-badge:focus-visible { border-color: #00b67a; }
+    .tp-hook { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--text-primary); }
+    .tp-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem 0.75rem; }
+    .tp-cta { padding: 0.7rem 1.4rem; border-radius: 6px; background: #00b67a; color: #04150f; font-weight: 600; box-shadow: 0 6px 22px rgba(0,182,122,0.28); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .tp-badge:hover .tp-cta { transform: translateY(-2px); }
+    .tp-badge:active .tp-cta { transform: translateY(0); }
+    .tp-badge:focus-visible { outline: 2px solid #00b67a; outline-offset: 3px; }
+    .tp-stars { font-size: 1.25rem; letter-spacing: 0.08em; background: linear-gradient(90deg, #00b67a 90%, #555 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 
     /* ─────────────────────────────────────────
        SOCIAL PROOF
@@ -1791,7 +1815,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><a href="#webinar">Webinar</a></li>
     <li><a href="evenimente.html">Evenimente</a></li>
     <li><a href="resurse.html">Resurse</a></li>
-    <li><a href="#apply-form" class="nav-cta">Aplică Acum</a></li>
+    <li><a href="#academie" class="nav-cta">Academie</a></li>
   </ul>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Deschide meniu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -1800,9 +1824,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <!-- ═══════════════════════════════════════
-     HERO — Form (prima secțiune)
+     HERO (prima secțiune)
 ════════════════════════════════════════ -->
-<section id="hero" aria-label="Hero — aplică pentru mentorat">
+<section id="hero" aria-label="Profit District Academy">
   <div class="hero-parallax-layer" data-parallax="0.18" aria-hidden="true"><div class="hero-glow-1"></div></div>
   <div class="hero-parallax-layer" data-parallax="0.32" aria-hidden="true"><div class="hero-glow-2"></div></div>
   <div class="hero-parallax-layer" data-parallax="0.06" aria-hidden="true"><div class="hero-grid-lines"></div></div>
@@ -1819,10 +1843,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         Educație. Mentorat. Copytrading.<br>
         Un întreg ecosistem. Avantaj nelimitat.
       </p>
-      <div class="urgency-badge" role="status">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        Doar 14 locuri rămase luna aceasta
-      </div>
       <div class="hero-community-btns">
         <a href="https://t.me/profitdistricthane" target="_blank" rel="noopener noreferrer" class="btn-primary" role="button" aria-label="Alătură-te comunității noastre Telegram">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.281c-.144.658-.537.818-1.083.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.033 13.39l-2.969-.924c-.643-.204-.656-.643.135-.953l11.572-4.461c.535-.194 1.004.131.835.953l-.044-.757z"/></svg>
@@ -1835,53 +1855,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <!-- DREAPTA: Formular de aplicare -->
-    <form id="apply-form" aria-label="Aplică pentru mentorat gratuit 30 de zile">
-      <div>
-        <span class="section-label" style="margin-bottom:0.25rem;">Mentorat Gratuit 30 de Zile</span>
-        <p class="form-title">Aplică pentru Locul Tău</p>
-        <p class="form-subtitle">Locuri limitate acceptate lunar. Analizăm fiecare aplicație în 24 de ore.</p>
+    <!-- DREAPTA: CTA platforma educațională -->
+    <div id="academie">
+      <p class="form-title">Profit District Academy</p>
+
+      <div class="quiz">
+        <p class="quiz-q" id="quiz-q">Unde ești acum în trading?</p>
+        <div class="quiz-options" role="group" aria-labelledby="quiz-q">
+          <button type="button" aria-pressed="false" data-reply="Ai ajuns unde trebuie. Pornești cu lecții pas cu pas și misiuni, în ordinea corectă.">La început</button>
+          <button type="button" aria-pressed="false" data-reply="De data asta ai un traseu clar și o comunitate lângă tine, nu mai înveți pe cont propriu.">Am mai încercat</button>
+          <button type="button" aria-pressed="false" data-reply="Următorul nivel: live trading, jurnal de trading, analize și feedback pe tranzacțiile tale, în Premium.">Am experiență</button>
+        </div>
+        <p class="quiz-answer" aria-live="polite">Alege varianta ta și vezi de unde începi.</p>
       </div>
 
-      <div class="field-group">
-        <label for="name">Nume Complet</label>
-        <input type="text" id="name" name="name" placeholder="Numele tău complet" required autocomplete="name">
-      </div>
+      <ul class="level-path">
+        <li><strong>Trial</strong> Lecții pas cu pas, misiuni, quizuri și comunitate</li>
+        <li class="locked"><strong>Premium <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" role="img" aria-label="blocat"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></strong> Live trading, trading journal, analize și feedback</li>
+      </ul>
 
-      <div class="field-group">
-        <label for="handle">Username Telegram sau Discord</label>
-        <input type="text" id="handle" name="handle" placeholder="@username" required>
-      </div>
-
-      <div class="field-group">
-        <label for="email">Adresă de Email</label>
-        <input type="email" id="email" name="email" placeholder="tu@email.com" required autocomplete="email">
-      </div>
-
-      <div class="gdpr-field" id="gdpr-mentorship-wrap">
-        <input type="checkbox" class="gdpr-checkbox" id="gdpr-mentorship" name="gdpr_consent">
-        <label for="gdpr-mentorship" class="gdpr-label">
-          Sunt de acord cu prelucrarea datelor mele personale pentru analizarea aplicației și pentru a fi contactat de echipa Profit District, conform
-          <a href="politica-confidentialitate.html" target="_blank">Politicii de Confidențialitate</a>.
-        </label>
-      </div>
-
-      <button type="submit" class="btn-primary btn-full" style="font-size:0.95rem; padding:1rem 1.75rem;">
-        Aplică Acum — Locuri Limitate
-      </button>
-
-      <p class="form-trust">Fără spam &nbsp;·&nbsp; Analizat în 24h &nbsp;·&nbsp; Anulare oricând</p>
-
-      <div id="form-success" style="display:none; text-align:center; padding:1.5rem; border:1px solid var(--border-mid); border-radius:8px; background:rgba(0,255,136,0.06);">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" style="margin:0 auto 0.75rem;display:block;" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        <p style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text-primary);margin-bottom:0.4rem;">Aplicație trimisă!</p>
-        <p style="font-family:'Outfit',sans-serif;font-size:0.875rem;color:var(--text-secondary);">Te contactăm în maxim 24 de ore. Verifică și folderul Spam.</p>
-      </div>
-      <div id="form-error" style="display:none; text-align:center; padding:1rem 1.5rem; border:1px solid rgba(255,92,92,0.3); border-radius:8px; background:rgba(255,92,92,0.06);">
-        <p style="font-family:'Outfit',sans-serif;font-size:0.875rem;color:#ff5c5c;">Eroare la trimitere. Încearcă din nou sau <a href="https://t.me/profitdistricthane" target="_blank" rel="noopener" style="color:#ff5c5c;text-decoration:underline;">scrie-ne direct pe Telegram</a>.</p>
-      </div>
-    </form>
-
+      <a href="https://academie.profitdistrictromania.com/inregistrare" class="btn-primary btn-full academie-btn">Începe cu un cont Trial</a>
+      <a href="https://academie.profitdistrictromania.com/autentificare" class="academie-login">Am deja cont</a>
+      <script>
+        document.querySelectorAll('.quiz-options button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.quiz-options button').forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn);
+            });
+            document.querySelector('.quiz-answer').textContent = btn.dataset.reply;
+          });
+        });
+      </script>
+    </div>
   </div>
 </section>
 
@@ -1896,6 +1901,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="section-header" data-reveal>
       <span class="section-label">Apreciat de Traderi</span>
       <h2>Rezultate Reale.<br>Comunitate Reală.</h2>
+      <!-- Nota și numărul de recenzii se actualizează manual -->
+      <a class="tp-badge" href="https://www.trustpilot.com/review/profitdistrictromania.com" target="_blank" rel="noopener noreferrer"
+         aria-label="Nu ne crede pe cuvânt. Trustpilot: 4,5 din 5, Excellent, 19 recenzii. Citește ce spun membrii">
+        <span class="tp-hook">Nu ne crede pe cuvânt.</span>
+        <span class="tp-row">
+          <span class="tp-stars" aria-hidden="true">★★★★★</span>
+          <span><strong>4,5 Excellent</strong> pe Trustpilot, din 19 recenzii</span>
+        </span>
+        <span class="tp-cta">Citește ce spun membrii</span>
+      </a>
     </div>
 
     <!-- Coloane animate cu scroll infinit — ContainerScroll wrapper -->
@@ -1995,7 +2010,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="section-header" data-reveal>
       <span class="section-label">Cum Funcționează</span>
       <h2>Harta Ta Spre<br>Trading Profitabil</h2>
-      <p class="sub">O comunitate. Resurse complete. Mentorat gratuit. Tu aduci disciplina, noi îți oferim drumul.</p>
+      <p class="sub">O comunitate. Resurse complete. Tu aduci disciplina, noi îți oferim drumul.</p>
     </div>
 
     <div class="proces-timeline" data-reveal>
@@ -2009,12 +2024,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="proces-step" data-stagger>
         <div class="proces-num">1</div>
         <div class="proces-card">
-          <h3>Aplici Pentru Mentorat</h3>
-          <p>Completezi formularul de aplicare — locuri limitate, acceptate lunar.</p>
+          <h3>Îți Faci Cont În Academie</h3>
+          <p>Începi cu un cont Trial și parcurgi primele lecții.</p>
           <ul class="proces-check">
-            <li>Analizăm fiecare cerere în 24h</li>
-            <li>Fără costuri, fără obligații</li>
-            <li>Confirmare rapidă prin Telegram</li>
+            <li>Lecții despre Forex și grafice</li>
+            <li>Misiuni și quizuri</li>
+            <li>Comunitatea Academiei</li>
           </ul>
         </div>
       </div>
@@ -2022,12 +2037,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="proces-step proces-step-right" data-stagger>
         <div class="proces-num">2</div>
         <div class="proces-card">
-          <h3>Mentorat Gratuit 30 de Zile</h3>
-          <p>Înveți Forex de la zero, alături de un mentor cu istoric verificat.</p>
+          <h3>Treci La Premium</h3>
+          <p>Exersezi cu instrumente și feedback de la mentori.</p>
           <ul class="proces-check">
-            <li>Analiză tehnică și fundamentală</li>
-            <li>Execuții live, în timp real</li>
-            <li>Management de risc corect</li>
+            <li>Trading Journal</li>
+            <li>Analizele mentorilor</li>
+            <li>Feedback pe tranzacții</li>
           </ul>
         </div>
       </div>
@@ -2035,12 +2050,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="proces-step" data-stagger>
         <div class="proces-num">3</div>
         <div class="proces-card">
-          <h3>Telegram — Analize Zilnice</h3>
-          <p>Pentru cei care au bazele, dar încă se luptă cu consecvența.</p>
+          <h3>Telegram &amp; Discord</h3>
+          <p>Rămâi conectat zilnic la piață și la oameni.</p>
           <ul class="proces-check">
             <li>Analize zilnice de piață</li>
-            <li>Idei de tranzacționare</li>
-            <li>Comunitate activă, non-stop</li>
+            <li>Sesiuni live și feedback pe trade-uri</li>
+            <li>Comunitate activă</li>
           </ul>
         </div>
       </div>
@@ -2048,31 +2063,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="proces-step proces-step-right" data-stagger>
         <div class="proces-num">4</div>
         <div class="proces-card">
-          <h3>Discord — Nivelul Următor</h3>
-          <p>Pentru traderii activi și serioși, gata să se dezvolte constant.</p>
-          <ul class="proces-check">
-            <li>Sesiuni live și feedback pe trade-uri</li>
-            <li>Jurnalizare și accountability</li>
-            <li>Acces direct la mentori și echipă</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="proces-step" data-stagger>
-        <div class="proces-num">5</div>
-        <div class="proces-card">
           <h3>Copytrading &amp; Scalare</h3>
           <p>Îți diversifici portofoliul și îți optimizezi gestionarea riscului.</p>
           <ul class="proces-check">
-            <li>12 sisteme verificate public</li>
+            <li>9 sisteme cu istoric public</li>
             <li>Istoric transparent, actualizat zilnic</li>
             <li>Diversificare fără efort activ</li>
           </ul>
         </div>
       </div>
 
-      <div class="proces-step proces-step-right" data-stagger>
-        <div class="proces-num">6</div>
+      <div class="proces-step" data-stagger>
+        <div class="proces-num">5</div>
         <div class="proces-card">
           <h3>Trader Profitabil</h3>
           <p>Trăiești din trading — cu disciplină, consistență și libertate.</p>
@@ -2095,12 +2097,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="proces-panel">
         <h3>Ce Primești În Comunitate</h3>
         <ul class="proces-check proces-check-2col">
-          <li>Educație structurată, pas cu pas</li>
-          <li>Analize &amp; idei de trading zilnic</li>
-          <li>Comunitate activă, aceeași mentalitate</li>
-          <li>Feedback și suport direct</li>
-          <li>Disciplină &amp; accountability</li>
-          <li>Susținere pe termen lung</li>
+          <li>Lecții pas cu pas și misiuni</li>
+          <li>Trading Journal</li>
+          <li>Analizele mentorilor</li>
+          <li>Feedback pe tranzacții</li>
+          <li>Sesiuni live</li>
+          <li>Comunitate activă</li>
         </ul>
       </div>
       <div class="proces-panel">
@@ -2117,7 +2119,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Bară taglines -->
     <div class="proces-bar" data-reveal>
-      <span>Mentoratul e 100% gratuit.</span>
       <span>Îți oferim toate resursele.</span>
       <span>Tu trebuie doar să fii prezent și să acționezi.</span>
       <span>Împreună construim traderi profitabili.</span>
@@ -2185,13 +2186,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="section-header" data-reveal>
       <span class="section-label">Copytrading · Performanță Verificabilă</span>
       <h2>Sisteme de Copytrading</h2>
-      <p class="sub">Diversificarea portofoliului prin copytrading — până la 12 sisteme cu istoric transparent, verificabil în timp real.</p>
+      <p class="sub">Diversificarea portofoliului prin copytrading — până la 9 sisteme cu istoric transparent, verificabil în timp real.</p>
     </div>
 
     <div class="copytrading-teaser" data-reveal>
       <div class="stats-row" style="border-top:none;padding-top:0;margin-bottom:2.5rem;">
         <div class="stat-item">
-          <span class="stat-number">12</span>
+          <span class="stat-number">9</span>
           <span class="stat-label">Sisteme Active</span>
         </div>
         <div class="stat-item">
@@ -2203,7 +2204,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="stat-label">Monitorizare Live</span>
         </div>
       </div>
-      <p class="copytrading-teaser-desc">Vezi toate sistemele verificate — randament, drawdown și depozit minim pentru fiecare, cu link direct către istoricul public.</p>
+      <p class="copytrading-teaser-desc">Vezi toate sistemele verificate — istoric public, setări recomandate și link direct de copiere.</p>
       <a href="copytrading.html" class="btn-primary btn-large">Vezi Toate Sistemele →</a>
     </div>
 
@@ -2258,15 +2259,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-        <div class="webinar-feature" data-stagger>
-          <div class="benefit-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <div>
-            <h3>100% Gratuit</h3>
-            <p>Fără abonament, fără card. Te înscrii, primești confirmarea și intri direct la sesiune cu linkul din email.</p>
-          </div>
-        </div>
 
       </div>
 
@@ -2412,30 +2404,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      FINAL CTA
 ════════════════════════════════════════ -->
 <div class="home-fly" aria-hidden="true"></div>
-<section id="final-cta" aria-label="Aplică acum">
+<section id="final-cta" aria-label="Începe în Academie">
   <div class="cta-glow" aria-hidden="true"></div>
 
   <div style="position:relative;z-index:1;" data-reveal>
     <span class="section-label" style="display:block;text-align:center;">Gata să Profiți?</span>
-    <h2>Aplică pentru Locul Tău Astăzi.</h2>
-
-    <div class="cta-badge-wrap">
-      <div class="urgency-badge" role="status">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        Următoarea grupă începe curând — doar 14 locuri rămase
-      </div>
-    </div>
+    <h2>Începe În Academie Astăzi.</h2>
 
     <div style="display:flex;justify-content:center;">
       <div class="pulse-beams-wrap">
-        <a href="#apply-form" class="btn-primary btn-large" role="button"
-           onclick="event.preventDefault();document.getElementById('apply-form').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('name').focus(),500);">
-          Aplică Acum — Locuri Limitate
+        <a href="https://academie.profitdistrictromania.com/inregistrare" class="btn-primary btn-large">
+          Creează cont
         </a>
       </div>
     </div>
-
-    <p class="cta-trust">Aplicație analizată în 24 de ore &nbsp;·&nbsp; Fără card de credit &nbsp;·&nbsp; Anulare oricând</p>
   </div>
 </section>
 
@@ -2450,7 +2432,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#community">Despre Noi</a>
       <a href="copytrading.html">Copytrading</a>
       <a href="#webinar">Webinar</a>
-      <a href="#apply-form" onclick="event.preventDefault();document.getElementById('apply-form').scrollIntoView({behavior:'smooth'});">Aplică Acum</a>
+      <a href="#academie">Academie</a>
     </nav>
     <div class="footer-social">
       <a href="https://t.me/profitdistricthane" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
@@ -2498,94 +2480,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <svg class="scroll-top-arrow" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 </div>
-
-<!-- ═══════════════════════════════════════
-     FORM VALIDATION + SUBMIT
-════════════════════════════════════════ -->
-<script>
-(function () {
-  var form    = document.getElementById('apply-form');
-  var success = document.getElementById('form-success');
-  if (!form) return;
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    var name    = form.querySelector('#name');
-    var handle  = form.querySelector('#handle');
-    var email   = form.querySelector('#email');
-    var gdpr    = form.querySelector('#gdpr-mentorship');
-    var gdprWrap = document.getElementById('gdpr-mentorship-wrap');
-    var valid   = true;
-
-    [name, handle, email].forEach(function (el) { el.style.boxShadow = ''; });
-    if (gdprWrap) gdprWrap.classList.remove('gdpr-error');
-
-    if (!name.value.trim()) {
-      name.style.boxShadow = '0 0 0 2px rgba(255,92,92,0.55)';
-      name.focus();
-      valid = false;
-    }
-    if (!handle.value.trim()) {
-      handle.style.boxShadow = '0 0 0 2px rgba(255,92,92,0.55)';
-      if (valid) handle.focus();
-      valid = false;
-    }
-    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRe.test(email.value.trim())) {
-      email.style.boxShadow = '0 0 0 2px rgba(255,92,92,0.55)';
-      if (valid) email.focus();
-      valid = false;
-    }
-    if (gdpr && !gdpr.checked) {
-      if (gdprWrap) gdprWrap.classList.add('gdpr-error');
-      if (valid) gdprWrap && gdprWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      valid = false;
-    }
-
-    if (!valid) return;
-
-    var btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    btn.innerHTML = '<svg class="btn-spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg> Se trimite...';
-
-    var errorEl = document.getElementById('form-error');
-
-    var fd = new FormData();
-    fd.append('access_key', '63f632b0-d0d3-4272-9069-1d7d03ec02b3');
-    fd.append('subject', 'Aplicatie 30 Days Mentorship - Profit District');
-    fd.append('nume', name.value.trim());
-    fd.append('username', handle.value.trim());
-    fd.append('email', email.value.trim());
-    fd.append('gdpr_consimtamant', 'DA');
-    fd.append('gdpr_versiune', 'v1.0-2026-05-27');
-    fd.append('gdpr_timestamp', new Date().toISOString());
-
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: fd
-    })
-    .then(function (res) { return res.json(); })
-    .then(function (data) {
-      if (data.success) {
-        Array.from(form.children).forEach(function (el) {
-          if (el.id !== 'form-success') el.style.display = 'none';
-        });
-        success.style.display = 'block';
-      } else {
-        btn.disabled = false;
-        btn.textContent = 'Aplică Acum — Locuri Limitate';
-        if (errorEl) errorEl.style.display = 'block';
-      }
-    })
-    .catch(function () {
-      btn.disabled = false;
-      btn.innerHTML = 'Aplică Acum — Locuri Limitate';
-      if (errorEl) errorEl.style.display = 'block';
-    });
-  });
-})();
-</script>
 
 <!-- ═══════════════════════════════════════
      FOOTER YEAR
@@ -2774,7 +2668,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function () {
   /* ── Scroll spy ── */
-  var map = { 'hero': 'apply-form', 'community': 'community', 'final-cta': 'apply-form' };
+  var map = { 'hero': 'academie', 'community': 'community', 'final-cta': 'academie' };
   var navAnchors = document.querySelectorAll('.nav-links a');
 
   function setActive(sectionId) {

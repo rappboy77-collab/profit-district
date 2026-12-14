@@ -50,7 +50,7 @@
 .home3d .section-header h2, .home3d .hero-h1 { text-shadow: 0 2px 34px rgba(0, 0, 0, 0.75); }
 .home3d .hero-sub { color: var(--text-primary); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9); }
 .home3d .section-header p { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85); }
-.home3d #apply-form { background: rgba(13, 13, 15, 0.9); }
+.home3d #academie { background: rgba(13, 13, 15, 0.9); }
 
 @media (max-width: 760px) {
   .home3d .home-fly { height: 34vh; }

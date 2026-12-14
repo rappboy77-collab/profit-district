@@ -247,11 +247,6 @@
     .card-sys-gold  .sys-accent { background: var(--gold); }
     .card-sys-omega .sys-accent { background: var(--green); box-shadow: 0 -5px 18px rgba(0,255,136,0.22); }
     .sys-body { padding: 1.8rem; }
-    .featured-ribbon {
-      position: absolute; top: 3px; right: 0; background: var(--gold); color: var(--bg-base);
-      font-family: 'DM Mono', monospace; font-size: 0.58rem; font-weight: 500; letter-spacing: 0.13em;
-      padding: 4px 14px 4px 10px; clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
-    }
     .sys-code {
       font-family: 'DM Mono', monospace; font-size: 0.64rem; font-weight: 500; letter-spacing: 0.2em;
       text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 0.9rem;
@@ -271,6 +266,10 @@
     .sys-stat-row dt { font-family: 'Outfit', sans-serif; font-weight: 400; font-size: 0.82rem; color: var(--text-tertiary); }
     .sys-stat-row dd { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.82rem; color: var(--text-primary); margin: 0; }
     .sys-desc { font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 0.875rem; line-height: 1.65; color: var(--text-secondary); margin-bottom: 1.75rem; }
+    .sys-list { list-style: none; padding: 0.25rem 1rem; border: 1px solid rgba(201,168,76,0.18); border-radius: 8px; background: rgba(201,168,76,0.04); }
+    .sys-list li { position: relative; padding: 0.6rem 0 0.6rem 1rem; line-height: 1.5; }
+    .sys-list li + li { border-top: 1px solid var(--border-subtle); }
+    .sys-list li::before { content: ""; position: absolute; left: 0; top: calc(0.6rem + 0.75em - 2.5px); width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
     .ct-risk-warning {
       display: flex; gap: 0.75rem; align-items: flex-start; background: rgba(201,168,76,0.05);
       border: 1px solid rgba(201,168,76,0.18); border-left: 3px solid var(--gold-dim); border-radius: 6px;
@@ -278,6 +277,16 @@
     }
     .ct-risk-warning svg { flex-shrink: 0; margin-top: 1px; }
     .ct-risk-warning p { font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 0.775rem; line-height: 1.65; color: var(--text-secondary); }
+
+    button.btn-outline { background: transparent; cursor: pointer; }
+    .set-dialog { margin: auto; width: min(560px, calc(100% - 2rem)); max-height: 85vh; overflow-y: auto; padding: 1.75rem; background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-mid); border-radius: 12px; }
+    .set-dialog::backdrop { background: rgba(0,0,0,0.75); }
+    .set-dialog h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; }
+    .set-dialog h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; color: var(--gold); margin: 1.25rem 0 0.25rem; }
+    .set-dialog dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border-subtle); font-family: 'Outfit', sans-serif; font-size: 0.85rem; }
+    .set-dialog dt { color: var(--text-secondary); }
+    .set-dialog dd { text-align: right; }
+    .set-dialog form { margin-top: 1.25rem; }
 
     /* COMMUNITY CTA */
     #community-cta { padding: 6rem 1.5rem; text-align: center; background: var(--bg-base); }
@@ -330,7 +339,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><a href="index.html#webinar">Webinar</a></li>
     <li><a href="evenimente.html">Evenimente</a></li>
     <li><a href="resurse.html">Resurse</a></li>
-    <li><a href="index.html#apply-form" class="nav-cta">Aplică Acum</a></li>
+    <li><a href="index.html#academie" class="nav-cta">Academie</a></li>
   </ul>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Deschide meniu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -441,13 +450,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="section-header" data-reveal>
       <span class="section-label">Copytrading · Performanță Verificabilă</span>
       <h2>Sisteme de Copytrading</h2>
-      <p class="sub">Diversificarea portofoliului prin copytrading până la 10 sisteme cu istoric transparent verificabil în timp real.</p>
+      <p class="sub">Diversificarea portofoliului prin copytrading până la 9 sisteme cu istoric transparent verificabil în timp real.</p>
     </div>
 
     <div class="copytrading-group">
       <div class="copytrading-group-header">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span>10 Sisteme Active &nbsp;·&nbsp; Toate Verificate Public</span>
+        <span>9 Sisteme Active &nbsp;·&nbsp; Toate Verificate Public</span>
       </div>
 
     <div class="systems-grid">
@@ -455,7 +464,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- 1. HANE — RECOMANDAT (ascuns temporar) -->
       <article class="card-system card-sys-gold" data-stagger style="display:none;">
         <div class="sys-accent"></div>
-        <div class="featured-ribbon">Recomandat</div>
         <div class="sys-body">
           <p class="sys-code">MyFxBook · Verified</p>
           <p class="sys-return" style="font-size:clamp(1.4rem,3vw,2rem);margin-bottom:0.3rem;">Hane</p>
@@ -483,244 +491,133 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </article>
 
-      <!-- 4. QUANTUM KING — RECOMANDAT -->
+      <article class="card-system card-sys-alpha" data-stagger>
+        <div class="sys-accent"></div>
+        <div class="sys-body">
+          <p class="sys-code">MyFxBook · Verified</p>
+          <p class="sys-return" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:0.3rem;">RPF Bot</p>
+          <hr class="sys-divider">
+          <ul class="sys-desc sys-list">
+            <li>Sistem gestionat de Rick Dalebout</li>
+            <li>Clasat pe locul 2 la World Trading Championship</li>
+            <li>Conform clasamentului din octombrie 2026</li>
+          </ul>
+          <div style="display:flex;flex-direction:column;gap:0.6rem;">
+            <a href="https://www.myfxbook.com/members/RPFTrading/rpf-bot/11971419" target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">Vezi Istoricul</a>
+            <a href="https://social.fpglobaltrading.com/portal/registration/subscription/95252/XAUUSDRPF30PM" target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">Începe Copierea</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card-system card-sys-alpha" data-stagger>
+        <div class="sys-accent"></div>
+        <div class="sys-body">
+          <p class="sys-code">MyFxBook · Verified</p>
+          <p class="sys-return" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:0.3rem;">HRC Algo</p>
+          <hr class="sys-divider">
+          <ul class="sys-desc sys-list">
+            <li>Sistem gestionat de Rick Dalebout</li>
+            <li>Clasat pe locul 2 la World Trading Championship</li>
+            <li>Conform clasamentului din octombrie 2026</li>
+          </ul>
+          <div style="display:flex;flex-direction:column;gap:0.6rem;">
+            <a href="https://www.myfxbook.com/members/HRC_Algo/hrc-algo/12029710" target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">Vezi Istoricul</a>
+            <a href="https://social.fpglobaltrading.com/portal/registration/subscription/95253/XAUUSDHRC30PM" target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">Începe Copierea</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card-system card-sys-gold" data-stagger>
         <div class="sys-accent"></div>
-        <div class="featured-ribbon">Recomandat</div>
         <div class="sys-body">
           <p class="sys-code">SignalStart · Verified</p>
           <p class="sys-return" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:0.3rem;">Quantum King</p>
           <hr class="sys-divider">
-          <dl class="sys-stats">
-            <div class="sys-stat-row"><dt>Depozit minim</dt><dd>500€</dd></div>
-            <div class="sys-stat-row"><dt>Profit Split</dt><dd style="color:var(--green)">25% zilnic</dd></div>
-          </dl>
           <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <a href="https://www.signalstart.com/analysis/quantum-king/283385"
-               target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">
-              Vezi Istoricul
-            </a>
-            <div style="display:flex;gap:0.6rem;">
-              <a href="https://t.me/hanetrades" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">Telegram</a>
-              <a href="https://api.whatsapp.com/qr/FCLHDAMVN2EVB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">WhatsApp</a>
-            </div>
+            <a href="https://www.signalstart.com/analysis/quantum-king/283385" target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">Vezi Istoricul</a>
+            <button type="button" class="btn-outline btn-full" onclick="document.getElementById('set-quantum').showModal()">Setări Recomandate</button>
+            <a href="https://social.fpglobaltrading.com/portal/registration/subscription/94038/QuantumKingFxSignalsHR25" target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">Începe Copierea</a>
           </div>
         </div>
       </article>
 
-      <!-- 5. FIFTYPERCENTTHOUSANDEUR — RECOMANDAT -->
       <article class="card-system card-sys-gold" data-stagger>
         <div class="sys-accent"></div>
-        <div class="featured-ribbon">Recomandat</div>
         <div class="sys-body">
           <p class="sys-code">SignalStart · Verified</p>
-          <p class="sys-return" style="font-size:clamp(0.85rem,1.7vw,1.15rem);margin-bottom:0.3rem;">FiftyPercentThousandEUR</p>
+          <p class="sys-return" style="font-size:clamp(0.85rem,1.7vw,1.15rem);margin-bottom:0.3rem;">FiftyPercent<wbr>ThousandEUR</p>
           <hr class="sys-divider">
-          <dl class="sys-stats">
-            <div class="sys-stat-row"><dt>Depozit minim</dt><dd>500€</dd></div>
-            <div class="sys-stat-row"><dt>Profit Split</dt><dd style="color:var(--green)">25% zilnic</dd></div>
-          </dl>
           <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <a href="https://www.signalstart.com/analysis/fiftypercentthousandeur/265772"
-               target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">
-              Vezi Istoricul
-            </a>
-            <div style="display:flex;gap:0.6rem;">
-              <a href="https://t.me/hanetrades" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">Telegram</a>
-              <a href="https://api.whatsapp.com/qr/FCLHDAMVN2EVB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">WhatsApp</a>
-            </div>
+            <a href="https://www.signalstart.com/analysis/fiftypercentthousandeur/265772" target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">Vezi Istoricul</a>
+            <button type="button" class="btn-outline btn-full" onclick="document.getElementById('set-fifty').showModal()">Setări Recomandate</button>
+            <a href="https://social.fpglobaltrading.com/portal/registration/subscription/91193/FiftyPercentThousandEURHR25" target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">Începe Copierea</a>
           </div>
         </div>
       </article>
 
-      <!-- 7. SAFE INVEST FOREX -->
-      <article class="card-system card-sys-omega" data-stagger>
-        <div class="sys-accent"></div>
-        <div class="sys-body">
-          <p class="sys-code">SignalStart · Verified</p>
-          <p class="sys-return" style="font-size:clamp(1.1rem,2.3vw,1.6rem);margin-bottom:0.3rem;">Safe Invest Forex</p>
-          <hr class="sys-divider">
-          <dl class="sys-stats">
-            <div class="sys-stat-row"><dt>Depozit minim</dt><dd>500€</dd></div>
-            <div class="sys-stat-row"><dt>Profit Split</dt><dd style="color:var(--green)">25% zilnic</dd></div>
-          </dl>
-          <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <a href="https://www.signalstart.com/analysis/safe-invest-forex/238310"
-               target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">
-              Vezi Istoricul
-            </a>
-            <div style="display:flex;gap:0.6rem;">
-              <a href="https://t.me/hanetrades" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">Telegram</a>
-              <a href="https://api.whatsapp.com/qr/FCLHDAMVN2EVB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 8. TWELVE YEARLY FX SIGNALS -->
       <article class="card-system card-sys-alpha" data-stagger>
         <div class="sys-accent"></div>
         <div class="sys-body">
           <p class="sys-code">SignalStart · Verified</p>
-          <p class="sys-return" style="font-size:clamp(1rem,2vw,1.4rem);margin-bottom:0.3rem;">Twelve Yearly FX Signals</p>
+          <p class="sys-return" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:0.3rem;">Twelve Yearly FX Signals</p>
           <hr class="sys-divider">
-          <dl class="sys-stats">
-            <div class="sys-stat-row"><dt>Depozit minim</dt><dd>500€</dd></div>
-            <div class="sys-stat-row"><dt>Profit Split</dt><dd style="color:var(--green)">25% zilnic</dd></div>
-          </dl>
           <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <a href="https://www.signalstart.com/analysis/TWELVE%20YEARLY%20BACKTEST%204/252702"
-               target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">
-              Vezi Istoricul
-            </a>
-            <div style="display:flex;gap:0.6rem;">
-              <a href="https://t.me/hanetrades" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">Telegram</a>
-              <a href="https://api.whatsapp.com/qr/FCLHDAMVN2EVB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">WhatsApp</a>
-            </div>
+            <a href="https://www.signalstart.com/analysis/TWELVE%20YEARLY%20BACKTEST%204/252702" target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">Vezi Istoricul</a>
+            <button type="button" class="btn-outline btn-full" onclick="document.getElementById('set-twelve').showModal()">Setări Recomandate</button>
+            <a href="https://social.fpglobaltrading.com/portal/registration/subscription/91192/TWELVEYEARLYFXSignalsHR25" target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">Începe Copierea</a>
           </div>
         </div>
       </article>
 
-      <!-- 9. QUANTSYNAPSI CHILL -->
-      <article class="card-system card-sys-omega" data-stagger>
-        <div class="sys-accent"></div>
-        <div class="sys-body">
-          <p class="sys-code">MyFxBook · Verified</p>
-          <p class="sys-return" style="font-size:clamp(1.1rem,2.3vw,1.6rem);margin-bottom:0.3rem;">QuantSynapsi Chill</p>
-          <hr class="sys-divider">
-          <dl class="sys-stats">
-            <div class="sys-stat-row"><dt>Depozit minim</dt><dd>500$</dd></div>
-            <div class="sys-stat-row"><dt>Profit Split</dt><dd style="color:var(--green)">30% săptămânal</dd></div>
-          </dl>
-          <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <a href="https://www.myfxbook.com/members/TSStudios/pt01-quantsynapsi-chill/11690310#infoGeneral"
-               target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">
-              Vezi Istoricul
-            </a>
-            <div style="display:flex;gap:0.6rem;">
-              <a href="https://t.me/hanetrades" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">Telegram</a>
-              <a href="https://api.whatsapp.com/qr/FCLHDAMVN2EVB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 10. KIRANA GBP -->
       <article class="card-system card-sys-alpha" data-stagger>
         <div class="sys-accent"></div>
         <div class="sys-body">
           <p class="sys-code">SignalStart · Verified</p>
-          <p class="sys-return" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:0.3rem;">Kirana GBP</p>
+          <p class="sys-return" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:0.3rem;">Safe Invest Forex</p>
           <hr class="sys-divider">
-          <dl class="sys-stats">
-            <div class="sys-stat-row"><dt>Depozit minim</dt><dd>1.000€</dd></div>
-            <div class="sys-stat-row"><dt>Profit Split</dt><dd style="color:var(--green)">15% zilnic</dd></div>
-          </dl>
           <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <a href="https://www.signalstart.com/analysis/kirana-gbp-invest/277823"
-               target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">
-              Vezi Istoricul
-            </a>
-            <div style="display:flex;gap:0.6rem;">
-              <a href="https://t.me/hanetrades" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">Telegram</a>
-              <a href="https://api.whatsapp.com/qr/FCLHDAMVN2EVB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">WhatsApp</a>
-            </div>
+            <a href="https://www.signalstart.com/analysis/safe-invest-forex/238310" target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">Vezi Istoricul</a>
+            <button type="button" class="btn-outline btn-full" onclick="document.getElementById('set-safe').showModal()">Setări Recomandate</button>
+            <a href="https://social.fpglobaltrading.com/portal/registration/subscription/91194/SafeinvestFXSignalsHR25" target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">Începe Copierea</a>
           </div>
         </div>
       </article>
 
-      <!-- 11. MANIAS REAL -->
-      <article class="card-system card-sys-omega" data-stagger>
-        <div class="sys-accent"></div>
-        <div class="sys-body">
-          <p class="sys-code">MyFxBook · Verified</p>
-          <p class="sys-return" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:0.3rem;">Manias Real</p>
-          <hr class="sys-divider">
-          <dl class="sys-stats">
-            <div class="sys-stat-row"><dt>Depozit minim</dt><dd>500$</dd></div>
-            <div class="sys-stat-row"><dt>Profit Split</dt><dd style="color:var(--green)">25% zilnic</dd></div>
-          </dl>
-          <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <a href="https://www.myfxbook.com/members/ManosManias/manias-real/11305137"
-               target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">
-              Vezi Istoricul
-            </a>
-            <div style="display:flex;gap:0.6rem;">
-              <a href="https://t.me/hanetrades" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">Telegram</a>
-              <a href="https://api.whatsapp.com/qr/FCLHDAMVN2EVB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 12. KDFX -->
       <article class="card-system card-sys-alpha" data-stagger>
         <div class="sys-accent"></div>
         <div class="sys-body">
-          <p class="sys-code">MyFxBook · Verified</p>
-          <p class="sys-return" style="font-size:clamp(1.4rem,3vw,2rem);margin-bottom:0.3rem;">KDFX</p>
+          <p class="sys-code">SignalStart · Verified</p>
+          <p class="sys-return" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:0.3rem;">MSC Gold Invest Pro</p>
           <hr class="sys-divider">
-          <dl class="sys-stats">
-            <div class="sys-stat-row"><dt>Depozit minim</dt><dd>250€</dd></div>
-            <div class="sys-stat-row"><dt>Profit Split</dt><dd style="color:var(--green)">15% săptămânal</dd></div>
-          </dl>
           <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <a href="https://www.myfxbook.com/members/Dikoor/kdfx/11409813"
-               target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">
-              Vezi Istoricul
-            </a>
-            <div style="display:flex;gap:0.6rem;">
-              <a href="https://t.me/hanetrades" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">Telegram</a>
-              <a href="https://api.whatsapp.com/qr/FCLHDAMVN2EVB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">WhatsApp</a>
-            </div>
+            <a href="https://www.signalstart.com/analysis/msc-gold-invest-pro/275605" target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">Vezi Istoricul</a>
+            <a href="https://social.fpglobaltrading.com/portal/registration/subscription/92848/MSCINVESTPROHR25" target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">Începe Copierea</a>
           </div>
         </div>
       </article>
 
-      <!-- 13. LONGVIEW CAPITAL -->
-      <article class="card-system card-sys-omega" data-stagger>
-        <div class="sys-accent"></div>
-        <div class="sys-body">
-          <p class="sys-code">MyFxBook · Verified</p>
-          <p class="sys-return" style="font-size:clamp(1.1rem,2.3vw,1.6rem);margin-bottom:0.3rem;">Longview Capital</p>
-          <hr class="sys-divider">
-          <dl class="sys-stats">
-            <div class="sys-stat-row"><dt>Depozit minim</dt><dd>1.000€</dd></div>
-            <div class="sys-stat-row"><dt>Profit Split</dt><dd style="color:var(--green)">25% zilnic</dd></div>
-          </dl>
-          <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <a href="https://www.myfxbook.com/members/LongviewCapital/longview-capital/11796871"
-               target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">
-              Vezi Istoricul
-            </a>
-            <div style="display:flex;gap:0.6rem;">
-              <a href="https://t.me/hanetrades" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">Telegram</a>
-              <a href="https://api.whatsapp.com/qr/FCLHDAMVN2EVB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 14. IKIGAI -->
       <article class="card-system card-sys-alpha" data-stagger>
         <div class="sys-accent"></div>
         <div class="sys-body">
-          <p class="sys-code">MyFxBook · Verified</p>
-          <p class="sys-return" style="font-size:clamp(1.4rem,3vw,2rem);margin-bottom:0.3rem;">IKIGAI</p>
+          <p class="sys-code">SignalStart · Verified</p>
+          <p class="sys-return" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:0.3rem;">MSC Stable Pro</p>
           <hr class="sys-divider">
-          <dl class="sys-stats">
-            <div class="sys-stat-row"><dt>Depozit minim</dt><dd>1.000$</dd></div>
-            <div class="sys-stat-row"><dt>Profit Split</dt><dd style="color:var(--green)">30% zilnic</dd></div>
-          </dl>
           <div style="display:flex;flex-direction:column;gap:0.6rem;">
-            <a href="https://www.myfxbook.com/members/ArunAmir/ikigai/11035773"
-               target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">
-              Vezi Istoricul
-            </a>
-            <div style="display:flex;gap:0.6rem;">
-              <a href="https://t.me/hanetrades" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">Telegram</a>
-              <a href="https://api.whatsapp.com/qr/FCLHDAMVN2EVB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-outline btn-pair">WhatsApp</a>
-            </div>
+            <a href="https://www.signalstart.com/analysis/msc-gold-stable-pro/275705" target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">Vezi Istoricul</a>
+            <a href="https://social.fpglobaltrading.com/portal/registration/subscription/92851/MSCSTABLEPROHR25" target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">Începe Copierea</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card-system card-sys-alpha" data-stagger>
+        <div class="sys-accent"></div>
+        <div class="sys-body">
+          <p class="sys-code">SignalStart · Verified</p>
+          <p class="sys-return" style="font-size:clamp(1.2rem,2.5vw,1.8rem);margin-bottom:0.3rem;">Axeron</p>
+          <hr class="sys-divider">
+          <div style="display:flex;flex-direction:column;gap:0.6rem;">
+            <a href="https://www.signalstart.com/analysis/axeron/289323" target="_blank" rel="noopener noreferrer" class="btn-outline btn-full">Vezi Istoricul</a>
+            <a href="https://social.fpglobaltrading.com/portal/registration/subscription/92872/AxeronFxSignalsHR25" target="_blank" rel="noopener noreferrer" class="btn-primary btn-full">Începe Copierea</a>
           </div>
         </div>
       </article>
@@ -734,6 +631,104 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div><!-- /.copytrading-group -->
   </div>
 </section>
+
+<dialog id="set-quantum" class="set-dialog" aria-labelledby="set-quantum-title">
+  <h3 id="set-quantum-title">Setări recomandate: Quantum King</h3>
+  <h4>Strategie de abonare</h4>
+  <dl>
+    <div><dt>Volume scaling</dt><dd>Autoscale</dd></div>
+    <div><dt>Compared values</dt><dd>Equity</dd></div>
+    <div><dt>Ratio multiplier</dt><dd>1</dd></div>
+    <div><dt>Copy direction</dt><dd>Direct</dd></div>
+    <div><dt>Small volumes handling</dt><dd>Risk by rounding to min lot</dd></div>
+  </dl>
+  <h4>Corecție</h4>
+  <dl>
+    <div><dt>Max open volume</dt><dd>*2 the maximum lot size he opened the 3 previous trading days</dd></div>
+    <div><dt>Correction action</dt><dd>Scale Down</dd></div>
+    <div><dt>Parameter</dt><dd>Floating Loss</dd></div>
+    <div><dt>Threshold</dt><dd>35% of our capital</dd></div>
+  </dl>
+  <h4>Managementul riscului</h4>
+  <dl>
+    <div><dt>Subscription action</dt><dd>Suspend</dd></div>
+    <div><dt>Trading action</dt><dd>Close All</dd></div>
+  </dl>
+  <form method="dialog"><button class="btn-outline btn-full">Închide</button></form>
+</dialog>
+<dialog id="set-fifty" class="set-dialog" aria-labelledby="set-fifty-title">
+  <h3 id="set-fifty-title">Setări recomandate: FiftyPercentThousandEUR</h3>
+  <h4>Strategie de abonare</h4>
+  <dl>
+    <div><dt>Volume scaling</dt><dd>Autoscale</dd></div>
+    <div><dt>Compared values</dt><dd>Equity</dd></div>
+    <div><dt>Ratio multiplier</dt><dd>1</dd></div>
+    <div><dt>Copy direction</dt><dd>Direct</dd></div>
+    <div><dt>Small volumes handling</dt><dd>Risk by rounding to min lot</dd></div>
+  </dl>
+  <h4>Corecție</h4>
+  <dl>
+    <div><dt>Max open volume</dt><dd>*2 the maximum lot size he opened the 3 previous trading days</dd></div>
+    <div><dt>Correction action</dt><dd>Scale Down</dd></div>
+    <div><dt>Parameter</dt><dd>Floating Loss</dd></div>
+    <div><dt>Threshold</dt><dd>35% of our capital</dd></div>
+  </dl>
+  <h4>Managementul riscului</h4>
+  <dl>
+    <div><dt>Subscription action</dt><dd>Suspend</dd></div>
+    <div><dt>Trading action</dt><dd>Close All</dd></div>
+  </dl>
+  <form method="dialog"><button class="btn-outline btn-full">Închide</button></form>
+</dialog>
+<dialog id="set-twelve" class="set-dialog" aria-labelledby="set-twelve-title">
+  <h3 id="set-twelve-title">Setări recomandate: Twelve Yearly FX Signals</h3>
+  <h4>Strategie de abonare</h4>
+  <dl>
+    <div><dt>Volume scaling</dt><dd>Autoscale</dd></div>
+    <div><dt>Compared values</dt><dd>Equity</dd></div>
+    <div><dt>Ratio multiplier</dt><dd>1</dd></div>
+    <div><dt>Copy direction</dt><dd>Direct</dd></div>
+    <div><dt>Small volumes handling</dt><dd>Risk by rounding to min lot</dd></div>
+  </dl>
+  <h4>Corecție</h4>
+  <dl>
+    <div><dt>Max open volume</dt><dd>*2 the maximum lot size he opened the 3 previous trading days</dd></div>
+    <div><dt>Correction action</dt><dd>Scale Down</dd></div>
+    <div><dt>Parameter</dt><dd>Floating Loss</dd></div>
+    <div><dt>Threshold</dt><dd>25-30% of our capital</dd></div>
+  </dl>
+  <h4>Managementul riscului</h4>
+  <dl>
+    <div><dt>Subscription action</dt><dd>Suspend</dd></div>
+    <div><dt>Trading action</dt><dd>Close All</dd></div>
+  </dl>
+  <form method="dialog"><button class="btn-outline btn-full">Închide</button></form>
+</dialog>
+
+<dialog id="set-safe" class="set-dialog" aria-labelledby="set-safe-title">
+  <h3 id="set-safe-title">Setări recomandate: Safe Invest Forex</h3>
+  <h4>Strategie de abonare</h4>
+  <dl>
+    <div><dt>Volume scaling</dt><dd>Autoscale</dd></div>
+    <div><dt>Compared values</dt><dd>Equity</dd></div>
+    <div><dt>Ratio multiplier</dt><dd>1</dd></div>
+    <div><dt>Copy direction</dt><dd>Direct</dd></div>
+    <div><dt>Small volumes handling</dt><dd>Risk by rounding to min lot</dd></div>
+  </dl>
+  <h4>Corecție</h4>
+  <dl>
+    <div><dt>Max open volume</dt><dd>*2 the maximum lot size he opened the 3 previous trading days</dd></div>
+    <div><dt>Correction action</dt><dd>Scale Down</dd></div>
+    <div><dt>Parameter</dt><dd>Floating Loss</dd></div>
+    <div><dt>Threshold</dt><dd>25-30% of our capital</dd></div>
+  </dl>
+  <h4>Managementul riscului</h4>
+  <dl>
+    <div><dt>Subscription action</dt><dd>Suspend</dd></div>
+    <div><dt>Trading action</dt><dd>Close All</dd></div>
+  </dl>
+  <form method="dialog"><button class="btn-outline btn-full">Închide</button></form>
+</dialog>
 
 <!-- TELEGRAM -->
 <section id="telegram">
@@ -801,7 +796,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="index.html#community">Despre Noi</a>
       <a href="copytrading.html">Copytrading</a>
       <a href="index.html#webinar">Webinar</a>
-      <a href="index.html#apply-form">Aplică Acum</a>
+      <a href="index.html#academie">Academie</a>
     </nav>
     <div class="footer-social">
       <a href="https://t.me/profitdistricthane" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
