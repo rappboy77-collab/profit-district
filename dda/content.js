@@ -1,5 +1,7 @@
 /* Conținutul evenimentului „Dincolo de aparențe”. Aici se actualizează linkurile, programul și speakerii. */
 window.DDA = {
+  /* true = înscrierile sunt închise: pagina rămâne deschisă, dar biletul nu se poate cumpăra. Pune false ca să redeschizi. */
+  closed: true,
   links: {
     /* null = neconfigurat: butonul rămâne dezactivat și apare o notă în căsuța de acces. */
     checkout: 'https://buy.stripe.com/9B6eVeckheoFafE78s24004',

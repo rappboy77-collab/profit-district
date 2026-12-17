@@ -54,7 +54,15 @@
   hint.hidden = true;
   hint.setAttribute('role', 'status');
   consentBox.parentNode.insertBefore(hint, consentBox.nextSibling);
-  if (D.links.checkout) {
+  if (D.closed) {
+    book.classList.add('is-closed');
+    consent.disabled = true;
+    cta = el('button', 'btn');
+    cta.type = 'button';
+    cta.disabled = true;
+    cta.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:0.5rem"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Înscrieri închise';
+    book.querySelector('[data-cta]').after(el('p', 'book-closed', 'Înscrierile pentru acest eveniment sunt închise.'));
+  } else if (D.links.checkout) {
     cta = el('a', 'btn', 'Rezervă-ți locul');
     cta.href = D.links.checkout;
     cta.target = '_blank';
@@ -82,7 +90,7 @@
     unset.unshift('linkul de checkout');
   }
   book.querySelector('[data-cta]').appendChild(cta);
-  if (unset.length) book.appendChild(el('p', 'book-config', 'Neconfigurat: ' + unset.join(', ') + '.'));
+  if (unset.length && !D.closed) book.appendChild(el('p', 'book-config', 'Neconfigurat: ' + unset.join(', ') + '.'));
 
   /* Pe desktop e card fix, pe mobil panou deschis din bara de jos */
   var backdrop = document.getElementById('book-backdrop');
@@ -120,7 +128,11 @@
     document.body.style.overflow = '';
     if (returnTo) returnTo.focus();
   }
-  document.querySelectorAll('[data-open-book]').forEach(function (b) { b.addEventListener('click', openBook); });
+  document.querySelectorAll('[data-open-book]').forEach(function (b) {
+    if (D.closed) { b.disabled = true; b.textContent = 'Înscrieri închise'; return; }
+    b.addEventListener('click', openBook);
+  });
+  if (D.closed) { var barPrice = document.querySelector('.book-bar span'); if (barPrice) barPrice.textContent = 'Eveniment cu înscrieri închise'; }
   book.querySelector('.book-close').addEventListener('click', closeBook);
   backdrop.addEventListener('click', closeBook);
   document.addEventListener('keydown', function (e) {
