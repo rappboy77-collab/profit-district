@@ -1711,15 +1711,25 @@
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       z-index: 1;
     }
-    .webinar-embed-wrap {
-      padding: 0.25rem 0.75rem 0.75rem;
+    .webinar-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding: 2rem 1.5rem 1.5rem;
     }
-    .webinar-embed-wrap iframe {
-      display: block;
-      width: 100%;
-      min-height: 340px;
-      border: none;
+    .webinar-fields input { background: var(--bg-base); }
+    .webinar-fields input[aria-invalid="true"] { box-shadow: 0 0 0 1.5px rgba(255,92,92,0.7); }
+    .webinar-trap { position: absolute; left: -9999px; }
+    .webinar-send { padding: 1rem 1.5rem 1.5rem; }
+    .webinar-send button { justify-content: center; }
+    .webinar-send button:disabled { opacity: 0.6; cursor: wait; }
+    .webinar-error {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #ff8a8a;
     }
+    .webinar-error:not(:empty) { margin-bottom: 0.75rem; }
 
     /* Success state */
     #webinar-success {
@@ -2262,41 +2272,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       </div>
 
-      <!-- Dreapta: formular Tally embed -->
+      <!-- Dreapta: formularul de înscriere (salvat de Academie, /api/webinar) -->
       <div class="webinar-card">
 
-        <div id="webinar-embed-wrap" class="webinar-embed-wrap">
-          <iframe
-            data-tally-src="https://tally.so/embed/81MEgY?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-            loading="lazy"
-            width="100%"
-            height="400"
-            frameborder="0"
-            marginheight="0"
-            marginwidth="0"
-            title="Înscrie-te la Webinar — Profit District"
-          ></iframe>
-        </div>
-
-        <!-- GDPR — după formular -->
-        <div class="webinar-gdpr-gate" id="webinar-gdpr-gate">
-          <p class="webinar-gdpr-title">Consimțământ GDPR</p>
-
-          <div class="gdpr-field" id="gdpr-webinar-wrap">
-            <input type="checkbox" class="gdpr-checkbox" id="gdpr-webinar">
-            <label for="gdpr-webinar" class="gdpr-label">
-              Sunt de acord cu prelucrarea datelor mele personale pentru gestionarea înscrierii și participării la webinar, conform
-              <a href="politica-confidentialitate.html" target="_blank">Politicii de Confidențialitate</a>. <strong style="color:var(--gold-dim);font-weight:500;">*Obligatoriu</strong>
-            </label>
+        <form id="webinar-form" novalidate>
+          <div class="webinar-fields">
+            <div class="field-group">
+              <label for="webinar-name">Nume *</label>
+              <input type="text" id="webinar-name" name="name" placeholder="Introdu numele tău" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field-group">
+              <label for="webinar-email">Email *</label>
+              <input type="email" id="webinar-email" name="email" placeholder="Introdu adresa de email" autocomplete="email" maxlength="200" required>
+            </div>
+            <div class="field-group">
+              <label for="webinar-phone">Telefon *</label>
+              <input type="tel" id="webinar-phone" name="phone" placeholder="Introdu numărul de telefon" autocomplete="tel" maxlength="40" required>
+            </div>
+            <!-- capcană pentru roboți: oamenii nu văd câmpul -->
+            <div class="webinar-trap" aria-hidden="true">
+              <label for="webinar-website">Nu completa</label>
+              <input type="text" id="webinar-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
           </div>
 
-          <div class="gdpr-field" id="gdpr-webinar-marketing-wrap" style="background:transparent;">
-            <input type="checkbox" class="gdpr-checkbox" id="gdpr-webinar-marketing">
-            <label for="gdpr-webinar-marketing" class="gdpr-label">
-              Doresc să primesc notificări despre webinarii viitoare, materiale educaționale și actualizări prin email. <span style="color:var(--text-tertiary);font-size:0.72rem;">(Opțional)</span>
-            </label>
+          <div class="webinar-gdpr-gate">
+            <p class="webinar-gdpr-title">Consimțământ GDPR</p>
+
+            <div class="gdpr-field" id="gdpr-webinar-wrap">
+              <input type="checkbox" class="gdpr-checkbox" id="gdpr-webinar" name="consent" required>
+              <label for="gdpr-webinar" class="gdpr-label">
+                Sunt de acord cu prelucrarea datelor mele personale pentru gestionarea înscrierii și participării la webinar, conform
+                <a href="politica-confidentialitate.html" target="_blank">Politicii de Confidențialitate</a>. <strong style="color:var(--gold-dim);font-weight:500;">*Obligatoriu</strong>
+              </label>
+            </div>
+
+            <div class="gdpr-field" id="gdpr-webinar-marketing-wrap" style="background:transparent;">
+              <input type="checkbox" class="gdpr-checkbox" id="gdpr-webinar-marketing" name="marketing">
+              <label for="gdpr-webinar-marketing" class="gdpr-label">
+                Doresc să primesc notificări despre webinarii viitoare, materiale educaționale și actualizări prin email. <span style="color:var(--text-tertiary);font-size:0.72rem;">(Opțional)</span>
+              </label>
+            </div>
           </div>
-        </div>
+
+          <div class="webinar-send">
+            <p id="webinar-error" class="webinar-error" role="alert"></p>
+            <button type="submit" class="btn-primary btn-full">Înscrie-te la webinar</button>
+          </div>
+        </form>
 
         <div id="webinar-success" style="display:none;" role="status" aria-live="polite">
           <div class="webinar-check" aria-hidden="true">
@@ -2305,8 +2328,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="webinar-success-meta">Înregistrat</p>
           <p class="webinar-success-title">Ne vedem la webinar!</p>
           <p class="webinar-success-sub">
-            Ai primit un email de confirmare cu linkul de participare.<br>
-            Verifică și folderul Spam dacă nu îl găsești.
+            Am primit înscrierea ta.<br>
+            Te contactăm cu detaliile de participare.
           </p>
         </div>
 
@@ -2797,32 +2820,65 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <!-- ═══════════════════════════════════════
-     TALLY EMBED — inițializare + confirmare nativă
+     FORMULAR WEBINAR — trimitere
 ════════════════════════════════════════ -->
-
-
-<script async src="https://tally.so/widgets/embed.js" onload="if(window.Tally)window.Tally.loadEmbeds();"></script>
 <script>
-/* formularul se încarcă într-un moment liniștit după pornirea paginii, nu în mijlocul scroll-ului, unde producea sacadări */
-window.addEventListener('load', function () {
-  var go = function () {
-    document.querySelectorAll('iframe[data-tally-src][loading="lazy"]').forEach(function (f) { f.loading = 'eager'; });
-  };
-  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 5000 }); else setTimeout(go, 3000);
-});
 (function () {
-  window.addEventListener('message', function (e) {
-    var data;
-    try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
-    if (!data) return;
-    if (data.type === 'tally-form-submitted' || data.type === 'TallyFormSubmitted') {
-      var embed   = document.getElementById('webinar-embed-wrap');
-      var gate    = document.getElementById('webinar-gdpr-gate');
-      var success = document.getElementById('webinar-success');
-      if (embed)   embed.style.display   = 'none';
-      if (gate)    gate.style.display    = 'none';
-      if (success) success.style.display = 'block';
-    }
+  var form = document.getElementById('webinar-form');
+  var error = document.getElementById('webinar-error');
+  var button = form.querySelector('button[type="submit"]');
+  var API = (location.hostname === 'localhost' ? 'http://localhost:3000' : 'https://academie.profitdistrictromania.com') + '/api/webinar';
+  var MESSAGES = {
+    name: 'Scrie numele tău.',
+    email: 'Scrie o adresă de email validă.',
+    phone: 'Scrie un număr de telefon valid.',
+    consent: 'Bifează acordul GDPR ca să te poți înscrie.'
+  };
+
+  function clearErrors() {
+    error.textContent = '';
+    form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    document.getElementById('gdpr-webinar-wrap').classList.remove('gdpr-error');
+  }
+  function fail(message, field) {
+    error.textContent = message;
+    var input = field && form.elements[field];
+    if (!input) return;
+    input.setAttribute('aria-invalid', 'true');
+    if (field === 'consent') document.getElementById('gdpr-webinar-wrap').classList.add('gdpr-error');
+    input.focus();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (button.disabled) return;
+    clearErrors();
+    var invalid = form.querySelector('input:invalid');
+    if (invalid) return fail(MESSAGES[invalid.name], invalid.name);
+
+    var f = form.elements;
+    var label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Se trimite…';
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: f.name.value, email: f.email.value, phone: f.phone.value,
+        consent: f.consent.checked, marketing: f.marketing.checked, website: f.website.value
+      })
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok) return fail(data.error, data.field);
+        form.style.display = 'none';
+        document.getElementById('webinar-success').style.display = 'block';
+      });
+    }).catch(function () {
+      fail('Înscrierea nu s-a trimis. Verifică internetul și mai încearcă o dată.');
+    }).then(function () {
+      button.disabled = false;
+      button.textContent = label;
+    });
   });
 }());
 </script>
