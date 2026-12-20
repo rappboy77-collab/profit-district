@@ -2871,7 +2871,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return res.json().then(function (data) {
         if (!res.ok) return fail(data.error, data.field);
         form.style.display = 'none';
-        document.getElementById('webinar-success').style.display = 'block';
+        var done = document.getElementById('webinar-success');
+        done.style.display = 'block';
+        done.scrollIntoView({ block: 'center' }); // formularul dispare, iar pe telefon mesajul ar rămâne în afara ecranului
       });
     }).catch(function () {
       fail('Înscrierea nu s-a trimis. Verifică internetul și mai încearcă o dată.');
